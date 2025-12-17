@@ -1,0 +1,39 @@
+[tool.poetry]
+name = "grovie"
+version = "0.1.0"
+description = "Virtual group manager assistant - Grovie"
+authors = ["prokhor_konev14@mail.ru"]
+license = "MIT"
+readme = "README.md"
+package-mode = false
+
+# Указываем, какие папки включать в сборку
+packages = [{ include = "src" }, { include = "scripts" }]
+
+
+[tool.poetry.dependencies]
+python = "^3.11"
+asyncpg = "^0.29"
+redis = "^5.0"
+rq = "^1.15"
+python-dotenv = "^1.0"
+python-telegram-bot = "^20.5"
+watchdog = "^6.0.0"
+psycopg = {extras = ["binary"], version = "^3.3.2"}
+requests = "^2.32.5"
+beautifulsoup4 = "^4.14.3"
+pandas = "^2.3.3"
+openpyxl = "^3.1.5"
+xlrd = "1.2.0"
+pdfplumber = "^0.11.8"
+python-dateutil = "^2.9.0.post0"
+
+[tool.poetry.group.dev.dependencies]
+mypy = "^1.10"
+
+[tool.poetry.scripts]
+start = 'scripts:daemon'
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
