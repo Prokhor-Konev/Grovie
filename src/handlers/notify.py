@@ -4,7 +4,7 @@ from telegram.ext import (
     filters, ContextTypes, CallbackQueryHandler
 )
 from src.db import get_user, get_group
-from src.utils import get_role_name
+from src.utils.utilites import get_role_name
 from src.services import NotificationService
 from src.decorators import auth_required
 

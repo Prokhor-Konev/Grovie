@@ -7,7 +7,7 @@ from telegram.ext import (
 from src.db import get_user, get_groups_by_user_name, get_group, update_group, update_user, get_group_user
 
 from src.services import AuthService
-from src.utils import get_role_name
+from src.utils.utilites import get_role_name
 
 ASK_LOGIN, ASK_PASSWORD, ASK_GROUP = range(3)
 

@@ -8,7 +8,7 @@ from telegram.ext import (
 from src.db import get_user, get_group, list_users, update_user
 from src.services import AttendanceService, ScheduleService, NotificationService
 from src.decorators import auth_required
-from src.utils import calculate_distance
+from src.utils.utilites import calculate_distance
 from datetime import datetime, timedelta
 import asyncio
 

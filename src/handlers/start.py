@@ -28,16 +28,16 @@ async def start(update: Update, _: ContextTypes.DEFAULT_TYPE):
         )
         
         # Команды для менеджеров и преподавателей
-        if any(role in ['MANAGER', 'PROFESSOR'] for role in user_roles):
+        if any(role in ['MANAGER', 'PROFESSOR', 'ADMIN'] for role in user_roles):
             commands_text += '/notify - отправить уведомление\n'
             commands_text += '/attendance - отметить посещаемость\n'
+            commands_text += '/report - получить отчет о посещаемости студент(-а/-ов)\n'
         
         # Команды только для админов
         if 'ADMIN' in user_roles:
             commands_text += (
                 '\n<b>⚙️ Административные команды:</b>\n'
                 '/update - полное обновление данных\n'
-                '/quick_update - быстрое обновление\n'
             )
         
         await update.message.reply_text(

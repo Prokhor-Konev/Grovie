@@ -3,7 +3,7 @@ from telegram.ext import (
     CommandHandler, ContextTypes
 )
 from src.db import get_group_by_chat_id, get_user, list_group_users
-from src.utils import get_role_name
+from src.utils.utilites import get_role_name
 from src.decorators import auth_required
 
 

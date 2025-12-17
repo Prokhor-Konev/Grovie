@@ -5,7 +5,7 @@ import os
 from telegram import Update
 from telegram.ext import ApplicationBuilder
 from src.config import TOKEN
-from src.handlers import start, auth, schedule, group, update, notify, attendance, student_attendance
+from src.handlers import start, auth, schedule, group, update, notify, attendance, student_attendance, report
 from src.db import init_database
 from src.managers import SessionManager
 
@@ -49,6 +49,16 @@ def main():
     # Обработчик посещаемости для старост (ConversationHandler)
     app.add_handler(attendance.handler)
     app.add_handler(auth.auth_conversation_handler)
+
+    # Обработчик для отчетов
+    app.add_handlers([
+        report.handler,
+        report.handler_cancel,
+        report.handler_period,
+        report.handler_student,
+        report.handler_type,
+        # report.handler_month
+    ])
 
     # ===== ERRORS =====
     app.add_error_handler(error_handler)

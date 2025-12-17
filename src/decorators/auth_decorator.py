@@ -4,7 +4,7 @@ from telegram import Update
 from telegram.ext import ContextTypes
 from src.db import get_user
 from src.db.models import Role
-from src.utils import format_roles, has_required_roles
+from src.utils.utilites import format_roles, has_required_roles
 
 
 def auth_required(required_roles: Optional[List[Role]] = None):
